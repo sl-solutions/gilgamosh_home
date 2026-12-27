@@ -1,21 +1,19 @@
 {{ define "main" }}
-  <div class="hero">
-    {{ with .Params.heroImage }}
-      {{ with resources.Get . }}
+  {{ $hero := false }}
+  {{ with .Params.heroImage }}{{ $hero = resources.Get . }}{{ end }}
+  <div class="home-layout{{ if not $hero }} home-layout--no-photo{{ end }}">
+    {{ with $hero }}
+      <div class="hero">
         <img class="hero-image" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.heroAlt }}" fetchpriority="high">
-      {{ else }}
-        {{ partial "hero-fallback.html" $ }}
-      {{ end }}
-    {{ else }}
-      {{ partial "hero-fallback.html" . }}
+      </div>
     {{ end }}
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 id="home-title" class="sr-only">{{ .Site.Title }}</h1>
+      {{ with .Content }}<div class="page-copy">{{ . }}</div>{{ end }}
+      <div class="home-actions">
+        {{ with .Site.Params.youtube }}<a class="action-link" href="{{ . }}">Watch on YouTube</a>{{ end }}
+        {{ with .Site.GetPage "/gallery" }}<a class="action-link secondary" href="{{ .RelPermalink }}">View gallery</a>{{ end }}
+      </div>
+    </section>
   </div>
-  <section class="home-intro" aria-labelledby="home-title">
-    <h1 id="home-title">{{ .Site.Title }}</h1>
-    {{ with .Content }}<div class="page-copy">{{ . }}</div>{{ end }}
-    <div class="home-actions">
-      {{ with .Site.Params.youtube }}<a class="action-link" href="{{ . }}">Watch on YouTube</a>{{ end }}
-      {{ with .Site.GetPage "/gallery" }}<a class="action-link secondary" href="{{ .RelPermalink }}">View gallery</a>{{ end }}
-    </div>
-  </section>
 {{ end }}

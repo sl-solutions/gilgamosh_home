@@ -10,13 +10,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&display=swap" rel="stylesheet">
   </head>
-  <body>
+  {{ $links := where (.Site.Params.socials | default slice) "url" "ne" "" }}
+  {{ with .Site.Params.youtube }}{{ $links = $links | append (dict "name" "YouTube" "url" .) }}{{ end }}
+  <body{{ if .IsHome }} class="homepage"{{ end }}>
+    <div class="site-backdrop" aria-hidden="true">
+      <div class="site-emblem">
+        <img src="{{ "logo.svg" | relURL }}" width="4471" height="3353" alt="">
+        {{ if .IsHome }}{{ range seq 8 }}<span class="spark spark-{{ . }}"></span>{{ end }}{{ end }}
+      </div>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header shell">
-      {{ partial "social-links.html" (dict "links" .Site.Params.socials "youtube" .Site.Params.youtube "class" "header-social") }}
-      <a class="site-brand" href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
-        <img src="{{ "logo.svg" | relURL }}" width="4471" height="3353" alt="{{ .Site.Title }}" fetchpriority="high">
-      </a>
+    <header class="site-header shell{{ if $links }} has-socials{{ end }}">
+      {{ partial "social-links.html" (dict "links" $links "class" "header-social" "label" "Social media") }}
+      <a class="site-brand" href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ .Site.Title }}</a>
       <nav class="site-nav desktop-nav" aria-label="Main">
         {{ partial "site-menu.html" . }}
       </nav>
@@ -29,7 +35,6 @@
           <nav class="site-nav" aria-label="Main">
             {{ partial "site-menu.html" . }}
           </nav>
-          {{ partial "social-links.html" (dict "links" .Site.Params.socials "youtube" .Site.Params.youtube "class" "mobile-social") }}
         </div>
       </details>
     </header>
@@ -37,6 +42,7 @@
       {{ block "main" . }}{{ end }}
     </main>
     <footer class="site-footer shell">
+      {{ partial "social-links.html" (dict "links" $links "class" "footer-social" "label" "Social media") }}
       <small>{{ .Site.Title }}</small>
     </footer>
   </body>

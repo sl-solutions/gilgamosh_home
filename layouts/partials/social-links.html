@@ -1,10 +1,13 @@
-{{ if or .links .youtube }}
-  <nav class="social-links {{ .class }}" aria-label="Social media">
+{{ with .links }}
+  <nav class="social-links {{ $.class }}" aria-label="{{ $.label }}">
     <ul>
-      {{ range .links }}
-        <li><a href="{{ .url }}">{{ .name }}</a></li>
+      {{ range . }}
+        {{ $name := lower (.icon | default .name) }}
+        {{ $icon := "link-45deg" }}
+        {{ if in (slice "discord" "facebook" "instagram" "spotify" "threads" "tiktok" "youtube") $name }}{{ $icon = $name }}{{ end }}
+        {{ $asset := resources.Get (printf "icons/social/%s.svg" $icon) }}
+        <li><a href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}"><span aria-hidden="true">{{ $asset.Content | safeHTML }}</span></a></li>
       {{ end }}
-      {{ with .youtube }}<li><a href="{{ . }}">YouTube</a></li>{{ end }}
     </ul>
   </nav>
 {{ end }}

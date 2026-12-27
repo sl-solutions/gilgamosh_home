@@ -1,5 +1,7 @@
 ---
 title: Contact
+layout: contact
+email: gilgamosh@proton.me
 ---
 
-For booking and other inquiries, email [gilgamosh@proton.me](mailto:gilgamosh@proton.me).
+For booking and other inquiries:
