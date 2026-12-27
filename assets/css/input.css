@@ -105,20 +105,19 @@ body {
 .contact-email {
   display: inline-block;
   max-width: 100%;
-  margin-top: 1.25rem;
-  padding: clamp(.85rem, 2.5vw, 1.3rem) clamp(.85rem, 5vw, 2.5rem);
-  border: 1px solid var(--ember);
-  background: #1a0d06;
+  margin-top: .25rem;
+  padding-block: .625rem;
   color: var(--ember);
-  font-size: clamp(1.15rem, 4.7vw, 2.2rem);
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: clamp(1.0625rem, 2.8vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-decoration-thickness: .075em;
-  text-underline-offset: .2em;
+  text-decoration-color: rgba(255, 214, 170, .48);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
 }
-.contact-email:hover { background: var(--ember); color: #170a04; }
+.contact-email:hover, .contact-email:focus-visible { text-decoration-color: currentColor; }
 .gallery-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
 .gallery-grid a { display: block; border: 1px solid var(--line); }
 .gallery-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
