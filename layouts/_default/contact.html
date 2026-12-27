@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <section class="interior contact" aria-labelledby="page-title">
+    <h1 id="page-title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="page-copy">{{ . }}</div>{{ end }}
+    {{ with .Params.email }}<a class="contact-email" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+  </section>
+{{ end }}
