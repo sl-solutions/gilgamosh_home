@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}?v=2">
+    <link rel="stylesheet" href="{{ "css/tailwind.css" | relURL }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      {{ partial "social-links.html" (dict "links" .Site.Params.socials "youtube" .Site.Params.youtube "class" "header-social") }}
+      <a class="site-brand" href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+        <img src="{{ "logo.svg" | relURL }}" width="4471" height="3353" alt="{{ .Site.Title }}" fetchpriority="high">
+      </a>
+      <nav class="site-nav desktop-nav" aria-label="Main">
+        {{ partial "site-menu.html" . }}
+      </nav>
+      <details class="mobile-menu">
+        <summary>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menu
+        </summary>
+        <div class="mobile-panel">
+          <nav class="site-nav" aria-label="Main">
+            {{ partial "site-menu.html" . }}
+          </nav>
+          {{ partial "social-links.html" (dict "links" .Site.Params.socials "youtube" .Site.Params.youtube "class" "mobile-social") }}
+        </div>
+      </details>
+    </header>
+    <main id="main" class="shell" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-footer shell">
+      <small>{{ .Site.Title }}</small>
+    </footer>
+  </body>
+</html>

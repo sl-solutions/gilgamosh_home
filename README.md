@@ -104,3 +104,17 @@ npm run build:nginx
 - `npm install` does not install Hugo. Hugo must be installed separately on the machine.
 - The generated CSS file is minified.
 - `public/` can be rebuilt at any time from source files.
+
+## Update homepage content
+
+- **Hero photo:** Put the image at `assets/images/home-hero.jpg` or set `heroImage` in `content/_index.md` to a JPG, PNG, or WebP path relative to `assets/`. Update `heroAlt` with a description of the photo. The site uses the existing logo and ember treatment until the image is in place.
+- **YouTube and socials:** Set `params.youtube` to the band's YouTube channel and add one `[[params.socials]]` entry per official social profile in `config.toml`. Links only appear when configured.
+- **Gallery:** Put photos next to `content/gallery/index.md`. Hugo picks them up automatically. Add a `resources` entry to that page's front matter to provide alt text and an optional caption:
+
+```yaml
+resources:
+  - src: live-01.jpg
+    params:
+      alt: Gilgamosh playing on a red-lit stage
+      caption: Live in Vienna
+```

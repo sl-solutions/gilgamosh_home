@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <section class="interior" aria-labelledby="page-title">
+    <h1 id="page-title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="page-copy">{{ . }}</div>{{ end }}
+    {{ if eq .Layout "gallery" }}
+      {{ with .Resources.ByType "image" }}
+        <ul class="gallery-grid">
+          {{ range $i, $photo := . }}
+            {{ $alt := $photo.Params.alt | default (printf "Gallery photo %d" (add $i 1)) }}
+            <li>
+              <figure>
+                <a href="{{ $photo.RelPermalink }}">
+                  <img src="{{ $photo.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+                </a>
+                {{ with $photo.Params.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+              </figure>
+            </li>
+          {{ end }}
+        </ul>
+      {{ else }}
+        <p class="page-copy">Photos coming soon.</p>
+      {{ end }}
+    {{ end }}
+  </section>
+{{ end }}

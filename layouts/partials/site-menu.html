@@ -1,0 +1,6 @@
+{{ $page := . }}
+<ul>
+  {{ range .Site.Menus.main }}
+    <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent .Menu . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+  {{ end }}
+</ul>

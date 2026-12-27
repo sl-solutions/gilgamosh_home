@@ -1,0 +1,10 @@
+{{ if or .links .youtube }}
+  <nav class="social-links {{ .class }}" aria-label="Social media">
+    <ul>
+      {{ range .links }}
+        <li><a href="{{ .url }}">{{ .name }}</a></li>
+      {{ end }}
+      {{ with .youtube }}<li><a href="{{ . }}">YouTube</a></li>{{ end }}
+    </ul>
+  </nav>
+{{ end }}
