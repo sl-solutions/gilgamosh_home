@@ -2,3 +2,22 @@ baseURL = "https://gilgamosh.band/"
 languageCode = "en-us"
 title = "Gilgamosh"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
+
+[params]
+  # Set the official channel URL here when available.
+  youtube = ""
+
+# Add one [[params.socials]] entry per official profile:
+# [[params.socials]]
+#   name = "Instagram"
+#   url = "https://www.instagram.com/your-profile/"
+
+[[menus.main]]
+  name = "Gallery"
+  pageRef = "/gallery"
+  weight = 10
+
+[[menus.main]]
+  name = "Contact"
+  pageRef = "/contact"
+  weight = 20
