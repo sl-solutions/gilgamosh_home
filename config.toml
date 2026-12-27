@@ -4,13 +4,15 @@ title = "Gilgamosh"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
 
 [params]
-  # Set the official channel URL here when available.
-  youtube = ""
+  youtube = "https://www.youtube.com/@Gilgamosh-Band"
 
-# Add one [[params.socials]] entry per official profile:
-# [[params.socials]]
-#   name = "Instagram"
-#   url = "https://www.instagram.com/your-profile/"
+[[params.socials]]
+  name = "Instagram"
+  url = "https://www.instagram.com/gilgamosh_band/"
+
+[[params.socials]]
+  name = "Spotify"
+  url = "https://open.spotify.com/artist/4N0Nqz2JJ1hL2L4plLvYRG"
 
 [[menus.main]]
   name = "Gallery"
